@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Map Posters Gallery</title>
+    <style>
+        :root {
+            --bg-color: #1a1a1a;
+            --text-color: #f0f0f0;
+            --card-bg: #2a2a2a;
+            --accent: #3498db;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+        }
+
+        h1 {
+            margin: 0;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        select {
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: 1px solid #444;
+            background-color: #333;
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 20px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0;
+            animation: fadeIn 0.5s forwards;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        .card-img-container {
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #000;
+            cursor: pointer;
+        }
+
+        .card-img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-img {
+            transform: scale(1.05);
+        }
+
+        .card-info {
+            padding: 15px;
+        }
+
+        .city-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .theme-name {
+            font-size: 0.9rem;
+            color: #aaa;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .color-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .close:hover {
+            color: #bbb;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>City Map Posters</h1>
+    <div class="controls">
+        <select id="cityFilter">
+            <option value="all">All Cities</option>
+            <option value="Barcelona">Barcelona</option><option value="Chicago">Chicago</option><option value="Dubai">Dubai</option><option value="Marrakech">Marrakech</option><option value="Melbourne">Melbourne</option><option value="Mumbai">Mumbai</option><option value="New York">New York</option><option value="San Francisco">San Francisco</option><option value="Singapore">Singapore</option><option value="Tokyo">Tokyo</option><option value="Venice">Venice</option><option value="Washington">Washington</option>
+        </select>
+        <select id="themeFilter">
+            <option value="all">All Themes</option>
+            <option value="blueprint">Blueprint</option><option value="contrast_zones">Contrast Zones</option><option value="forest">Forest</option><option value="japanese_ink">Japanese Ink</option><option value="midnight_blue">Midnight Blue</option><option value="neon_cyberpunk">Neon Cyberpunk</option><option value="noir">Noir</option><option value="sunset">Sunset</option><option value="terracotta">Terracotta</option><option value="warm_beige">Warm Beige</option>
+        </select>
+    </div>
+</header>
+
+<div class="gallery" id="gallery">
+
+    <div class="card" data-city="Washington" data-theme="blueprint" style="animation-delay: 0.0s">
+        <div class="card-img-container" onclick="openModal('posters/washington_blueprint_20260108_184314.png')">
+            <img src="posters/washington_blueprint_20260108_184314.png" alt="Washington - blueprint" class="card-img" loading="lazy">
+        </div>
+        <div class="card-info">
+            <div class="city-name">Washington</div>
+            <div class="theme-name">
+                <span class="color-dot" style="background-color: #1A3A5C;"></span>
+                Blueprint
+            </div>
+        </div>
+    </div>
+    <div class="card" data-city="Venice" data-theme="blueprint" style="animation-delay: 0.05s">
+        <div class="card-img-container" onclick="openModal('posters/venice_blueprint_20260108_165527.png')">
+            <img src="posters/venice_blueprint_20260108_165527.png" alt="Venice - blueprint" class="card-img" loading="lazy">
+        </div>
+        <div class="card-info">
+            <div class="city-name">Venice</div>
+            <div class="theme-name">
+                <span class="color-dot" style="background-color: #1A3A5C;"></span>
+                Blueprint
+            </div>
+        </div>
+    </div>
+    <div class="card" data-city="Tokyo" data-theme="japanese_ink" style="animation-delay: 0.1s">
+        <div class="card-img-container" onclick="openModal('posters/tokyo_japanese_ink_20260108_165830.png')">
+            <img src="posters/tokyo_japanese_ink_20260108_165830.png" alt="Tokyo - japanese_ink" class="card-img" loading="lazy">
+        </div>
+        <div class="card-info">
+            <div class="city-name">Tokyo</div>
+            <div class="theme-name">
+                <span class="color-dot" style="background-color: #FAF8F5;"></span>
+                Japanese Ink
+            </div>
+        </div>
+    </div>
+    <div class="card" data-city="Singapore" data-theme="neon_cyberpunk" style="animation-delay: 0.15000000000000002s">
+        <div class="card-img-container" onclick="openModal('posters/singapore_neon_cyberpunk_20260108_184503.png')">
+            <img src="posters/singapore_neon_cyberpunk_20260108_184503.png" alt="Singapore - neon_cyberpunk" class="card-img" loading="lazy">
+        </div>
+        <div class="card-info">
+            <div class="city-name">Singapore</div>
+            <div class="theme-name">
+                <span class="color-dot" style="background-color: #0D0D1A;"></span>
+                Neon Cyberpunk
+            </div>
+        </div>
+    </div>
+    <div class="card" data-city="San Francisco" data-theme="sunset" style="animation-delay: 0.2s">
+        <div class="card-img-container" onclick="openModal('posters/san_francisco_sunset_20260108_184122.png')">
+            <img src="posters/san_francisco_sunset_20260108_184122.png" alt="San Francisco - sunset" class="card-img" loading="lazy">
+        </div>
+        <div class="card-info">
+            <div class="city-name">San Francisco</div>
+            <div class="theme-name">
+                <span class="color-dot" style="background-color: #FDF5F0;"></span>
+                Sunset
+            </div>
+        </div>
+    </div>
+    <div class="card" data-city="New York" data-theme="noir" style="animation-delay: 0.25s">
+        <div class="card-img-container" onclick="openModal('posters/new_york_noir_20260108_172453.png')">
+            <img src="posters/new_york_noir_20260108_172453.png" alt="New York - noir" class="card-img" loading="lazy">
+        </div>
+        <div class="card-info">
+            <div class="city-name">New York</div>
+            <div class="theme-name">
+                <span class="color-dot" style="background-color: #000000;"></span>
+                Noir
+            </div>
+        </div>
+    </div>
+    <div class="card" data-city="New York" data-theme="noir" style="animation-delay: 0.30000000000000004s">
+        <div class="card-img-container" onclick="openModal('posters/new_york_noir_20260108_164217.png')">
+            <img src="posters/new_york_noir_20260108_164217.png" alt="New York - noir" class="card-img" loading="lazy">
+        </div>
+        <div class="card-info">
+            <div class="city-name">New York</div>
+            <div class="theme-name">
+                <span class="color-dot" style="background-color: #000000;"></span>
+                Noir
+            </div>
+        </div>
+    </div>
+    <div class="card" data-city="Mumbai" data-theme="contrast_zones" style="animation-delay: 0.35000000000000003s">
+        <div class="card-img-container" onclick="openModal('posters/mumbai_contrast_zones_20260108_172010.png')">
+            <img src="posters/mumbai_contrast_zones_20260108_172010.png" alt="Mumbai - contrast_zones" class="card-img" loading="lazy">
+        </div>
+        <div class="card-info">
+            <div class="city-name">Mumbai</div>
+            <div class="theme-name">
+                <span class="color-dot" style="background-color: #FFFFFF;"></span>
+                Contrast Zones
+            </div>
+        </div>
+    </div>
+    <div class="card" data-city="Mumbai" data-theme="contrast_zones" style="animation-delay: 0.4s">
+        <div class="card-img-container" onclick="openModal('posters/mumbai_contrast_zones_20260108_170325.png')">
+            <img src="posters/mumbai_contrast_zones_20260108_170325.png" alt="Mumbai - contrast_zones" class="card-img" loading="lazy">
+        </div>
+        <div class="card-info">
+            <div class="city-name">Mumbai</div>
+            <div class="theme-name">
+                <span class="color-dot" style="background-color: #FFFFFF;"></span>
+                Contrast Zones
+            </div>
+        </div>
+    </div>
+    <div class="card" data-city="Melbourne" data-theme="forest" style="animation-delay: 0.45s">
+        <div class="card-img-container" onclick="openModal('posters/melbourne_forest_20260108_181459.png')">
+            <img src="posters/melbourne_forest_20260108_181459.png" alt="Melbourne - forest" class="card-img" loading="lazy">
+        </div>
+        <div class="card-info">
+            <div class="city-name">Melbourne</div>
+            <div class="theme-name">
+                <span class="color-dot" style="background-color: #F0F4F0;"></span>
+                Forest
+            </div>
+        </div>
+    </div>
+    <div class="card" data-city="Marrakech" data-theme="terracotta" style="animation-delay: 0.5s">
+        <div class="card-img-container" onclick="openModal('posters/marrakech_terracotta_20260108_180821.png')">
+            <img src="posters/marrakech_terracotta_20260108_180821.png" alt="Marrakech - terracotta" class="card-img" loading="lazy">
+        </div>
+        <div class="card-info">
+            <div class="city-name">Marrakech</div>
+            <div class="theme-name">
+                <span class="color-dot" style="background-color: #F5EDE4;"></span>
+                Terracotta
+            </div>
+        </div>
+    </div>
+    <div class="card" data-city="Dubai" data-theme="midnight_blue" style="animation-delay: 0.55s">
+        <div class="card-img-container" onclick="openModal('posters/dubai_midnight_blue_20260108_174920.png')">
+            <img src="posters/dubai_midnight_blue_20260108_174920.png" alt="Dubai - midnight_blue" class="card-img" loading="lazy">
+        </div>
+        <div class="card-info">
+            <div class="city-name">Dubai</div>
+            <div class="theme-name">
+                <span class="color-dot" style="background-color: #0A1628;"></span>
+                Midnight Blue
+            </div>
+        </div>
+    </div>
+    <div class="card" data-city="Chicago" data-theme="noir" style="animation-delay: 0.6000000000000001s">
+        <div class="card-img-container" onclick="openModal('posters/chicago_noir_20260108_173313.png')">
+            <img src="posters/chicago_noir_20260108_173313.png" alt="Chicago - noir" class="card-img" loading="lazy">
+        </div>
+        <div class="card-info">
+            <div class="city-name">Chicago</div>
+            <div class="theme-name">
+                <span class="color-dot" style="background-color: #000000;"></span>
+                Noir
+            </div>
+        </div>
+    </div>
+    <div class="card" data-city="Barcelona" data-theme="warm_beige" style="animation-delay: 0.65s">
+        <div class="card-img-container" onclick="openModal('posters/barcelona_warm_beige_20260108_172924.png')">
+            <img src="posters/barcelona_warm_beige_20260108_172924.png" alt="Barcelona - warm_beige" class="card-img" loading="lazy">
+        </div>
+        <div class="card-info">
+            <div class="city-name">Barcelona</div>
+            <div class="theme-name">
+                <span class="color-dot" style="background-color: #F5F0E8;"></span>
+                Warm Beige
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="imageModal" class="modal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <img class="modal-content" id="modalImg">
+</div>
+
+<footer>
+    Generated by <a href="https://github.com/yourusername/city-map-poster">City Map Poster Generator</a>
+</footer>
+
+<script>
+    const cityFilter = document.getElementById('cityFilter');
+    const themeFilter = document.getElementById('themeFilter');
+    const cards = document.querySelectorAll('.card');
+
+    function filterGallery() {
+        const city = cityFilter.value;
+        const theme = themeFilter.value;
+
+        cards.forEach(card => {
+            const cardCity = card.getAttribute('data-city');
+            const cardTheme = card.getAttribute('data-theme');
+
+            const cityMatch = city === 'all' || cardCity === city;
+            const themeMatch = theme === 'all' || cardTheme === theme;
+
+            if (cityMatch && themeMatch) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    cityFilter.addEventListener('change', filterGallery);
+    themeFilter.addEventListener('change', filterGallery);
+
+    // Modal
+    const modal = document.getElementById("imageModal");
+    const modalImg = document.getElementById("modalImg");
+
+    function openModal(src) {
+        modal.classList.add('show');
+        modalImg.src = src;
+        document.body.style.overflow = 'hidden'; // Prevent scrolling
+    }
+
+    function closeModal() {
+        modal.classList.remove('show');
+        document.body.style.overflow = 'auto';
+    }
+
+    modal.onclick = function(e) {
+        if (e.target === modal) {
+            closeModal();
+        }
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === "Escape") {
+            closeModal();
+        }
+    });
+</script>
+
+</body>
+</html>
